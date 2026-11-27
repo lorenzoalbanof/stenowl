@@ -1,0 +1,24 @@
+# =====================================================================================
+# Extra settings for the speaker-consistency PROTOTYPE (transcriber_proto.py)
+# Optional: copy to .env in this folder (cp env_consistency_test.example .env) only if you want to change them. Everything else (API key, pause
+# detection, prices, ...) is read from the main project's .env, see ../.env.example. Blank = default.
+# =====================================================================================
+
+# 1 = send reference clips of known speakers with later parts (the prototype); 0 = baseline behaviour.
+# The test script switches this itself for its two runs, so you normally leave it alone.
+SPEAKER_CONSISTENCY=1
+
+# How many reference clips to send at most. The API accepts up to 4.
+SPEAKER_MAX_REFERENCES=4
+# Each clip is cut from a speaker's longest turn: this many seconds are trimmed off both ends of the turn
+# (the edges of diarized segments are fuzzy), and the clip is at most SPEAKER_REF_MAX_SECONDS long.
+SPEAKER_REF_MARGIN_SECONDS=0.2
+# The API requires reference clips between 2 and 10 seconds. A speaker needs a turn at least
+# SPEAKER_REF_MIN_SECONDS + 2 x margin long to get a clip.
+SPEAKER_REF_MIN_SECONDS=2.0
+SPEAKER_REF_MAX_SECONDS=8.0
+
+# ---- Settings for live_consistency_test.py itself ------------------------------------
+# Default target length of each part, in seconds (the --part-seconds option overrides it). Smaller means more
+# parts and a harder test. The real transcriber uses SPEAKER_SPLIT_TARGET_SECONDS (2700) in --speakers mode.
+TEST_PART_SECONDS=300

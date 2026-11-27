@@ -1,0 +1,14 @@
+Stenowl
+Copyright 2026 [YOUR NAME OR ORGANIZATION]
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+Stenowl is an independent open source project. It is not affiliated with,
+endorsed by, or sponsored by OpenAI. "OpenAI" and the names of its models and
+services are trademarks of their respective owners.
+
+Stenowl does not bundle third-party code. It installs and uses these packages
+at runtime, each under its own license: openai (Apache-2.0),
+python-dotenv (BSD-3-Clause) and watchdog (Apache-2.0). It also calls the
+separately installed ffmpeg program, which is licensed under the LGPL or GPL
+depending on how it was built.

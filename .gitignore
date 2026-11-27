@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# Secrets and local configuration: NEVER commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+# the test kit's own local settings (its example file, env_consistency_test.example, is committed)
+speaker-consistency-test/.env
+
+# ---------------------------------------------------------------------------
+# Your data: recordings, transcripts, logs and test output
+# ---------------------------------------------------------------------------
+data/
+consistency_test_output/
+*.log
+.transcriber.lock
+# Audio files, so a meeting recording is never committed by accident
+*.mp3
+*.mp4
+*.mpeg
+*.mpga
+*.m4a
+*.wav
+*.webm
+*.ogg
+*.flac
+*.aac
+*.opus
+# Keep the optional truth file for a private test out of the repo too
+truth*.csv
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------------------
+# Operating system and editor files
+# ---------------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.idea/
+.vscode/
